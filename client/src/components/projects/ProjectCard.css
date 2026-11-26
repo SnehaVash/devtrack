@@ -16,10 +16,10 @@
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-
 .project-card__description {
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: var(--text-sm);
