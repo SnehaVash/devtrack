@@ -10,6 +10,15 @@
   --color-accent: #5b4bdb;
   --color-accent-hover: #4a3bc4;
   --color-accent-soft: #eeecfd;
+  --color-border-strong: #d0d5dd;
+  --color-neutral-soft: #eef0f3;
+  --color-neutral-text: #475467;
+  --color-success-soft: #e7f6ed;
+  --color-success-text: #0b7a3b;
+  --color-warning-soft: #fdf1e0;
+  --color-warning-text: #b45309;
+  --color-danger-soft: #fdecea;
+  --color-danger-text: #b42318;
 
   /* Status colors (used later for badges and progress) */
   --color-success: #12a150;
