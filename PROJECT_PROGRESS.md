@@ -1,13 +1,13 @@
 # DevTrack: Progress Tracker
 
 ## Current Stage
-Phase 2: Project setup (frontend and backend scaffolding completed)
+Phase 2 (Frontend UI), milestone 2.1: design foundation, routing and app layout, on branch `feat/frontend-ui`
 
 ## Phases
 
 - [x] Phase 1: Planning and architecture
-- [x] Phase 2: Frontend setup and initial configuration
-- [x] Phase 3: Backend setup and initial configuration
+- [ ] Phase 2: Frontend setup and UI (Vite scaffold done; design foundation, routing and layout in progress)
+- [ ] Phase 3: Backend setup (scaffold, MongoDB Atlas connection and health check done; auth middleware and resource routes pending)
 - [ ] Phase 4: Database models
 - [ ] Phase 5: Authentication
 - [ ] Phase 6: Project management
@@ -17,49 +17,37 @@ Phase 2: Project setup (frontend and backend scaffolding completed)
 - [ ] Phase 10: Deployment
 
 ## Completed Features
-
-- GitHub repository initialized and remote configured.
-- Planning and architecture documents created.
-- React + Vite frontend scaffold created.
-- React Router DOM and Axios installed.
-- Frontend Axios instance configured.
-- Express backend scaffold created.
-- MongoDB Atlas Free cluster configured and successfully connected.
-- Backend health-check endpoint implemented.
-- Environment variable templates created for frontend and backend.
+- GitHub repository, `.gitignore` and planning documents
+- React + Vite client scaffold with Axios instance (`VITE_API_URL`)
+- Express server scaffold (ES Modules, CORS, JSON parsing, 404 and error handlers)
+- MongoDB Atlas connection
+- `GET /api/health` endpoint, verified end to end from the client
 
 ## Pending Features
-
-- Database models and schemas.
-- User registration, login and authentication.
-- Protected frontend and backend routes.
-- Project CRUD operations.
-- Task CRUD operations.
-- Board and list views.
-- Dashboard statistics.
-- Search and filtering.
-- Validation and error handling.
-- Testing, deployment and final QA.
+All MVP features. See PROJECT_REQUIREMENTS.md.
 
 ## Known Bugs
-None currently identified.
+None.
 
 ## Git Workflow
-
-- `main` remains the stable baseline.
-- Use feature-based branches for meaningful units of work.
-- Commit related changes using Conventional Commits.
-- Push feature branches to GitHub.
-- Final integration into `main` will happen after the planned modules are completed and tested.
+- `main` is the stable baseline. It is NOT updated after every module.
+- Work happens on feature-based branches for meaningful modules (e.g. `feat/project-setup`, `feat/authentication`), not for individual small tasks
+- Each feature branch holds multiple related tasks and meaningful commits
+- Branches are pushed to GitHub regularly
+- Final integration into `main` happens after the major development work is complete and tested
+- Conventional commit messages
 
 ## Git Commits
-
-| Commit | Description |
+| Branch | Commit message |
 |---|---|
-| 9fdea78 | chore: initialize repository |
-| *pending* | docs: add planning documents |
-| *pending* | chore: set up frontend and backend |
+| `main` | chore: initialize repository |
+| `docs/project-planning` | docs: add planning documents |
+| `feat/project-setup` | chore: scaffold React client with Vite |
+| `feat/project-setup` | chore: scaffold Express server with MongoDB connection |
+| `feat/frontend-ui` | feat: add design tokens and global styles |
+| `feat/frontend-ui` | feat: add app layout with sidebar and topbar |
+| `feat/frontend-ui` | feat: add routing and page shells |
+| `feat/frontend-ui` | docs: update progress and structure documentation |
 
 ## Next Task
-
-Complete the initial project setup commit and push `feat/project-setup` to GitHub. Then begin implementing the application structure and core features.
+Milestone 2.1: build the design tokens, global styles, React Router setup and app layout (sidebar and topbar) with placeholder pages. After that, milestone 2.2: reusable UI components and the page interfaces.

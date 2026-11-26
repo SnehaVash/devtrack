@@ -36,5 +36,12 @@ devtrack/
 └── API_DOCUMENTATION.md
 ```
 
+## Frontend Conventions
+
+- **Design tokens** (colors, spacing, radius, type scale, layout sizes) live in `styles/tokens.css` as CSS variables. Components use the variables and never hardcode values.
+- **Global styles** (reset, base typography) live in `styles/global.css`.
+- **Component styles** are co-located plain CSS files (e.g. `Sidebar.jsx` and `Sidebar.css`) with BEM-style class names such as `sidebar__link--active`.
+- **Routing:** `/login` and `/register` render on their own. All other pages render inside `AppLayout` through nested routes and `<Outlet />`. Route protection is added in the authentication phase.
+
 ## Backend Request Flow
 Request → CORS/JSON middleware → Route → auth middleware → validation middleware → Controller → Model → Response (errors go to the error handler).
