@@ -1,30 +1,25 @@
-import { useEffect, useState } from 'react';
-import api from './api/axios';
+import { Routes, Route } from 'react-router-dom';
+import AppLayout from './components/layout/AppLayout';
+import Dashboard from './pages/Dashboard';
+import Projects from './pages/Projects';
+import ProjectDetails from './pages/ProjectDetails';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import NotFound from './pages/NotFound';
 
 export default function App() {
-  const [health, setHealth] = useState(null);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    api
-      .get('/health')
-      .then((res) => setHealth(res.data))
-      .catch((err) => setError(err.message));
-  }, []);
-
   return (
-    <main style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
-      <h1>DevTrack</h1>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
 
-      {health && (
-        <p>
-          API: {health.status} · Database: {health.database}
-        </p>
-      )}
+      <Route element={<AppLayout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="projects" element={<Projects />} />
+        <Route path="projects/:projectId" element={<ProjectDetails />} />
+      </Route>
 
-      {error && <p>Could not reach API: {error}</p>}
-
-      {!health && !error && <p>Checking API…</p>}
-    </main>
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
