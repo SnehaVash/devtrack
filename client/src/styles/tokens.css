@@ -1,0 +1,46 @@
+:root {
+  /* Brand and neutrals */
+  --color-ink-900: #12141c;
+  --color-ink-800: #1b1e29;
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-text: #12141c;
+  --color-text-muted: #667085;
+  --color-border: #e4e7ec;
+  --color-accent: #5b4bdb;
+  --color-accent-hover: #4a3bc4;
+  --color-accent-soft: #eeecfd;
+
+  /* Status colors (used later for badges and progress) */
+  --color-success: #12a150;
+  --color-warning: #d97706;
+  --color-danger: #d92d20;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Radius and shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(18, 20, 28, 0.06);
+  --shadow-md: 0 4px 16px rgba(18, 20, 28, 0.08);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --topbar-height: 64px;
+}
