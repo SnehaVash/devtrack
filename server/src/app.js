@@ -2,6 +2,8 @@ import env from './config/env.js';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import notFound from './middleware/notFound.js';
+import errorHandler from './middleware/errorHandler.js';
 
 const app = express();
 
@@ -15,16 +17,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.use((req, res) => {
-  res.status(404).json({ success: false, message: 'Route not found' });
-});
-
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(err.statusCode || 500).json({
-    success: false,
-    message: err.message || 'Server error',
-  });
-});
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
