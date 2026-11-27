@@ -9,7 +9,7 @@ A project management dashboard where each user manages their own projects and ta
 |---|---|
 | Collaboration | Single-user ownership. No teams or invitations. |
 | Token storage | JWT in `Authorization: Bearer` header, stored in `localStorage` |
-| Task view | Three-column board plus list toggle. Drag-and-drop is a stretch goal. |
+| Task view | Three-column board (built in Phase 2). List view toggle is added in Phase 7. Drag-and-drop is a stretch goal. |
 | Charts | No chart library. Progress bars and simple SVG. |
 | Styling | Plain CSS with CSS variables (design tokens) |
 | Validation | Mongoose validators plus `express-validator` |

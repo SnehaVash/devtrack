@@ -1,12 +1,12 @@
 # DevTrack: Progress Tracker
 
 ## Current Stage
-Phase 2 (Frontend UI), milestone 2.1: design foundation, routing and app layout, on branch `feat/frontend-ui`
+Phase 2 (Frontend UI) complete, on branch `feat/frontend-ui`. Next: Phase 3 (backend development)
 
 ## Phases
 
 - [x] Phase 1: Planning and architecture
-- [ ] Phase 2: Frontend setup and UI (Vite scaffold done; design foundation, routing and layout in progress)
+- [x] Phase 2: Frontend setup and UI (Vite scaffold, design tokens, routing, layout, reusable components and all page interfaces; runs on temporary sample data)
 - [ ] Phase 3: Backend setup (scaffold, MongoDB Atlas connection and health check done; auth middleware and resource routes pending)
 - [ ] Phase 4: Database models
 - [ ] Phase 5: Authentication
@@ -22,9 +22,15 @@ Phase 2 (Frontend UI), milestone 2.1: design foundation, routing and app layout,
 - Express server scaffold (ES Modules, CORS, JSON parsing, 404 and error handlers)
 - MongoDB Atlas connection
 - `GET /api/health` endpoint, verified end to end from the client
+- Design tokens, global styles, React Router setup and responsive app layout (sidebar and topbar)
+- Reusable UI components: Button, Input (input, textarea, select), Card, Badge, Modal, ProgressBar
+- Page interfaces: Login, Register, Dashboard, Projects (search and filters), Project Details with a task board
+- Project and task form modals (interface only, nothing is saved yet)
 
 ## Pending Features
-All MVP features. See PROJECT_REQUIREMENTS.md.
+All data-driven MVP features: API integration, authentication, persistence, real dashboard statistics, task and project deletion, task list view toggle. See PROJECT_REQUIREMENTS.md.
+
+**Temporary code to remove:** `client/src/data/sampleData.js` and the local state in the page components exist only to build the UI. They are replaced by API calls in Phases 6 to 8.
 
 ## Known Bugs
 None.
@@ -48,6 +54,16 @@ None.
 | `feat/frontend-ui` | feat: add app layout with sidebar and topbar |
 | `feat/frontend-ui` | feat: add routing and page shells |
 | `feat/frontend-ui` | docs: update progress and structure documentation |
+| `feat/frontend-ui` | feat: extend design tokens and add shared form and layout styles |
+| `feat/frontend-ui` | chore: add UI helpers and temporary sample data |
+| `feat/frontend-ui` | feat: add Button and Input components |
+| `feat/frontend-ui` | feat: add Card, Badge and ProgressBar components |
+| `feat/frontend-ui` | feat: add Modal component |
+| `feat/frontend-ui` | feat: build login and register page interfaces |
+| `feat/frontend-ui` | feat: build projects page interface |
+| `feat/frontend-ui` | feat: build project details page and task board |
+| `feat/frontend-ui` | feat: build dashboard page interface |
+| `feat/frontend-ui` | docs: update documentation for milestone 2.2 |
 
 ## Next Task
-Milestone 2.1: build the design tokens, global styles, React Router setup and app layout (sidebar and topbar) with placeholder pages. After that, milestone 2.2: reusable UI components and the page interfaces.
+Phase 3: complete the backend setup (route structure, authentication middleware placeholder, error-handling utilities). Then Phase 4: Mongoose models for User, Project and Task.

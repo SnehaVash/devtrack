@@ -9,10 +9,12 @@ devtrack/
 │       ├── api/            # Axios instance and API helper functions
 │       ├── components/
 │       │   ├── ui/         # Reusable primitives: Button, Input, Modal, Badge, Card, ProgressBar
-│       │   ├── layout/     # Sidebar, Topbar, AppLayout
-│       │   ├── projects/   # Project-specific components
-│       │   └── tasks/      # Task board, task card, task form
+│       │   ├── layout/     # Sidebar, Topbar, AppLayout, AuthLayout
+│       │   ├── projects/   # ProjectCard, ProjectFormModal
+│       │   └── tasks/      # TaskBoard, TaskCard, TaskFormModal
 │       ├── context/        # AuthContext (user and token state)
+│       ├── data/           # TEMPORARY sample data (removed when API integration lands)
+│       ├── utils/          # constants.js (status/priority labels) and helpers.js (dates, progress)
 │       ├── pages/          # Dashboard, Login, Register, Projects, ProjectDetails
 │       ├── routes/         # ProtectedRoute
 │       ├── styles/         # tokens.css (design tokens), global.css
@@ -42,6 +44,9 @@ devtrack/
 - **Global styles** (reset, base typography) live in `styles/global.css`.
 - **Component styles** are co-located plain CSS files (e.g. `Sidebar.jsx` and `Sidebar.css`) with BEM-style class names such as `sidebar__link--active`.
 - **Routing:** `/login` and `/register` render on their own. All other pages render inside `AppLayout` through nested routes and `<Outlet />`. Route protection is added in the authentication phase.
+- **UI components** in `components/ui/` are generic and know nothing about projects or tasks. Feature components (`ProjectCard`, `TaskBoard`, etc.) combine them and receive data through props, so the same components work unchanged when real API data replaces the sample data.
+- **Enums** in `utils/constants.js` (project status, task status, priority) use the same values as the planned Mongoose schemas.
+- **Progress** is always calculated from task counts (`calculateProgress`), never stored.
 
 ## Backend Request Flow
 Request → CORS/JSON middleware → Route → auth middleware → validation middleware → Controller → Model → Response (errors go to the error handler).
