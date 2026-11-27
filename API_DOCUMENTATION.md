@@ -40,7 +40,21 @@
 |---|---|---|---|---|
 | GET | `/dashboard/stats` | Yes | Aggregated project and task statistics | Planned |
 
-## Error Format (planned)
+
+## Error Format
+
+All errors return a JSON body with this shape:
+
 ```json
 { "success": false, "message": "Description of the error" }
 ```
+
+In development mode, a `stack` field is also included. It is never sent in production.
+
+| Status | Meaning |
+|---|---|
+| 400 | Invalid input or malformed JSON |
+| 401 | Not authenticated (added in Phase 5) |
+| 404 | Resource or route not found |
+| 409 | Conflict, such as a duplicate email |
+| 500 | Unexpected server error |
