@@ -36,7 +36,6 @@ devtrack/
 ├── PROJECT_STRUCTURE.md
 ├── PROJECT_PROGRESS.md
 └── API_DOCUMENTATION.md
-
 ```
 
 ## Frontend Conventions
