@@ -24,10 +24,10 @@ devtrack/
 │   └── src/
 │       ├── config/         # Database connection and environment config
 │       ├── models/         # User, Project, Task (Mongoose schemas)
-│       ├── controllers/    # Business logic for each resource
-│       ├── routes/         # URL to controller mapping
-│       ├── middleware/     # auth (JWT), validate, errorHandler
-│       ├── utils/          # Small helpers
+│       ├── controllers/    # Health controller; resource controllers added later
+│       ├── routes/         # Central API router and health route
+│       ├── middleware/     # Validation, 404 and centralized error handling; JWT auth added in Phase 5
+│       ├── utils/          # AppError and other shared helpers
 │       ├── app.js          # Express app setup
 │       └── server.js       # Starts the server
 ├── .gitignore
@@ -36,6 +36,7 @@ devtrack/
 ├── PROJECT_STRUCTURE.md
 ├── PROJECT_PROGRESS.md
 └── API_DOCUMENTATION.md
+
 ```
 
 ## Frontend Conventions
@@ -49,4 +50,11 @@ devtrack/
 - **Progress** is always calculated from task counts (`calculateProgress`), never stored.
 
 ## Backend Request Flow
-Request → CORS/JSON middleware → Route → auth middleware → validation middleware → Controller → Model → Response (errors go to the error handler).
+
+Current flow:
+
+Request → CORS/JSON middleware → Route → Validation middleware (where required) → Controller → Model (when applicable) → Response
+
+Errors are forwarded to the centralized error handler.
+
+JWT authentication middleware will be introduced in Phase 5, after the User model is created.

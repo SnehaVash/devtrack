@@ -1,13 +1,13 @@
 # DevTrack: Progress Tracker
 
 ## Current Stage
-Phase 2 (Frontend UI) complete, on branch `feat/frontend-ui`. Next: Phase 3 (backend development)
+Phase 3 (Backend Development) complete, on branch `feat/backend-api`. Next: Phase 4 (Database Models)
 
 ## Phases
 
 - [x] Phase 1: Planning and architecture
 - [x] Phase 2: Frontend setup and UI (Vite scaffold, design tokens, routing, layout, reusable components and all page interfaces; runs on temporary sample data)
-- [ ] Phase 3: Backend setup (scaffold, MongoDB Atlas connection and health check done; auth middleware and resource routes pending)
+- [x] Phase 3: Backend development (environment configuration, MongoDB connection, centralized error handling, API route structure and reusable request validation middleware)
 - [ ] Phase 4: Database models
 - [ ] Phase 5: Authentication
 - [ ] Phase 6: Project management
@@ -26,6 +26,11 @@ Phase 2 (Frontend UI) complete, on branch `feat/frontend-ui`. Next: Phase 3 (bac
 - Reusable UI components: Button, Input (input, textarea, select), Card, Badge, Modal, ProgressBar
 - Page interfaces: Login, Register, Dashboard, Projects (search and filters), Project Details with a task board
 - Project and task form modals (interface only, nothing is saved yet)
+- Central API router with health route and controller (`GET /api/health`)
+- Reusable request validation middleware using express-validator
+- AppError utility supporting field-level validation details
+- Centralized error handling for validation, malformed JSON, 404 and unexpected errors
+- Verified API routing, validation responses, error handling and MongoDB health endpoint
 
 ## Pending Features
 All data-driven MVP features: API integration, authentication, persistence, real dashboard statistics, task and project deletion, task list view toggle. See PROJECT_REQUIREMENTS.md.
@@ -64,6 +69,8 @@ None.
 | `feat/frontend-ui` | feat: build project details page and task board |
 | `feat/frontend-ui` | feat: build dashboard page interface |
 | `feat/frontend-ui` | docs: update documentation for milestone 2.2 |
+| `feat/backend-api` | feat: add central API router and health controller |
+| `feat/backend-api` | feat: add reusable request validation middleware |
 
 ## Next Task
-Phase 3: complete the backend setup (route structure, authentication middleware placeholder, error-handling utilities). Then Phase 4: Mongoose models for User, Project and Task.
+Phase 4: create Mongoose models for User, Project and Task. Then Phase 5: implement authentication using JWT and protected routes.
