@@ -68,3 +68,11 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 480px) {
   .form__row { grid-template-columns: 1fr; }
 }
+
+.form__error {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+  font-size: var(--text-sm);
+}
