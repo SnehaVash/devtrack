@@ -1,10 +1,13 @@
 import env from '../config/env.js';
+import handleMongooseError from '../utils/handleMongooseError.js';
 
 export default function errorHandler(err, req, res, next) {
  
   if (res.headersSent) {
     return next(err);
   }
+  
+  err = handleMongooseError(err) || err;
 
   let statusCode = err.statusCode || err.status || 500;
   let message = err.message;
