@@ -29,3 +29,8 @@ export async function login(req, res) {
 
   res.json({ success: true, token: createToken(user._id), user });
 }
+
+// protect has already loaded the user and put it on req.user
+export function getMe(req, res) {
+  res.json({ success: true, user: req.user });
+}
