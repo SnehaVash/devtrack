@@ -33,3 +33,8 @@
     display: block;
   }
 }
+
+.topbar__user {
+  font-size: var(--text-sm);
+  font-weight: 550;
+}
