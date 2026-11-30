@@ -1,36 +1,79 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 import ProjectCard from '../components/projects/ProjectCard';
 import ProjectFormModal from '../components/projects/ProjectFormModal';
-import { sampleProjects, sampleTasks } from '../data/sampleData';
+import { getProjects } from '../api/projects';
 import { PROJECT_STATUS, PRIORITY, toOptions } from '../utils/constants';
-import { calculateProgress } from '../utils/helpers';
+import { parseApiError } from '../utils/helpers';
 import './Projects.css';
 
-const statusFilterOptions = [{ value: 'all', label: 'All statuses' }, ...toOptions(PROJECT_STATUS)];
-const priorityFilterOptions = [{ value: 'all', label: 'All priorities' }, ...toOptions(PRIORITY)];
+const statusFilterOptions = [
+  { value: 'all', label: 'All statuses' },
+  ...toOptions(PROJECT_STATUS),
+];
+
+const priorityFilterOptions = [
+  { value: 'all', label: 'All priorities' },
+  ...toOptions(PRIORITY),
+];
 
 export default function Projects() {
+  const [projects, setProjects] = useState([]);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [priorityFilter, setPriorityFilter] = useState('all');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
 
-  const visibleProjects = sampleProjects.filter((project) => {
-    const matchesSearch = project.name.toLowerCase().includes(search.trim().toLowerCase());
-    const matchesStatus = statusFilter === 'all' || project.status === statusFilter;
-    const matchesPriority = priorityFilter === 'all' || project.priority === priorityFilter;
-    return matchesSearch && matchesStatus && matchesPriority;
-  });
+  useEffect(() => {
+    let active = true;
+
+    async function fetchProjects() {
+      setLoading(true);
+      setError('');
+
+      const params = {};
+
+      if (search.trim()) params.search = search.trim();
+      if (statusFilter !== 'all') params.status = statusFilter;
+      if (priorityFilter !== 'all') params.priority = priorityFilter;
+
+      try {
+        const data = await getProjects(params);
+
+        if (active) {
+          setProjects(data);
+        }
+      } catch (err) {
+        if (active) {
+          setError(parseApiError(err).message);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchProjects();
+
+    return () => {
+      active = false;
+    };
+  }, [search, statusFilter, priorityFilter, refreshKey]);
 
   return (
     <div>
       <div className="page-header">
         <div>
           <h1 className="page-title">Projects</h1>
-          <p className="page-subtitle">Everything you are working on, in one place.</p>
+          <p className="page-subtitle">
+            Everything you are working on, in one place.
+          </p>
         </div>
         <Button onClick={() => setIsModalOpen(true)}>New project</Button>
       </div>
@@ -42,6 +85,7 @@ export default function Projects() {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
+
         <Input
           as="select"
           aria-label="Filter by status"
@@ -49,6 +93,7 @@ export default function Projects() {
           value={statusFilter}
           onChange={(event) => setStatusFilter(event.target.value)}
         />
+
         <Input
           as="select"
           aria-label="Filter by priority"
@@ -58,21 +103,31 @@ export default function Projects() {
         />
       </div>
 
-      {visibleProjects.length === 0 ? (
-        <p className="projects__empty">No projects match your filters.</p>
+      {loading ? (
+        <p className="projects__empty">Loading projects...</p>
+      ) : error ? (
+        <p className="projects__empty">{error}</p>
+      ) : projects.length === 0 ? (
+        <p className="projects__empty">
+          No projects match your filters.
+        </p>
       ) : (
         <div className="projects__grid">
-          {visibleProjects.map((project) => (
+          {projects.map((project) => (
             <ProjectCard
               key={project._id}
               project={project}
-              progress={calculateProgress(sampleTasks.filter((task) => task.project === project._id))}
+              progress={0}
             />
           ))}
         </div>
       )}
 
-      <ProjectFormModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+          <ProjectFormModal
+  isOpen={isModalOpen}
+  onClose={() => setIsModalOpen(false)}
+  onSuccess={() => setRefreshKey((current) => current + 1)}
+/>
     </div>
   );
 }

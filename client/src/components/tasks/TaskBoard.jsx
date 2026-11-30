@@ -3,7 +3,12 @@ import TaskCard from './TaskCard';
 import { TASK_STATUS } from '../../utils/constants';
 import './TaskBoard.css';
 
-export default function TaskBoard({ tasks, onStatusChange }) {
+export default function TaskBoard({
+  tasks,
+  onStatusChange,
+  onEdit,
+  onDelete,
+}) {
   const columns = Object.entries(TASK_STATUS);
 
   return (
@@ -34,6 +39,8 @@ export default function TaskBoard({ tasks, onStatusChange }) {
                     key={task._id}
                     task={task}
                     onStatusChange={onStatusChange}
+                    onEdit={onEdit}
+                    onDelete={onDelete}
                   />
                 ))
               )}

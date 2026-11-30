@@ -1,6 +1,6 @@
 
-import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
@@ -8,9 +8,10 @@ import ProgressBar from '../components/ui/ProgressBar';
 import ProjectFormModal from '../components/projects/ProjectFormModal';
 import TaskBoard from '../components/tasks/TaskBoard';
 import TaskFormModal from '../components/tasks/TaskFormModal';
-import { sampleProjects, sampleTasks } from '../data/sampleData';
+import { getProject, deleteProject } from '../api/projects';
+import { getTasks, updateTask, deleteTask } from '../api/tasks';
 import { PROJECT_STATUS, PRIORITY } from '../utils/constants';
-import { calculateProgress, formatDate } from '../utils/helpers';
+import { calculateProgress, formatDate, parseApiError } from '../utils/helpers';
 import './ProjectDetails.css';
 
 function MetaItem({ label, children }) {
@@ -24,32 +25,152 @@ function MetaItem({ label, children }) {
 
 export default function ProjectDetails() {
   const { projectId } = useParams();
-  const project = sampleProjects.find((item) => item._id === projectId);
+  const navigate = useNavigate();
 
-  const [tasks, setTasks] = useState(() =>
-    sampleTasks.filter((task) => task.project === projectId)
-  );
+  const [project, setProject] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [deleteError, setDeleteError] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [tasks, setTasks] = useState([]);
+  const [tasksLoading, setTasksLoading] = useState(true);
+  const [tasksError, setTasksError] = useState('');
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
+  const [selectedTask, setSelectedTask] = useState(null);
 
-  if (!project) {
+  useEffect(() => {
+    let active = true;
+
+    async function fetchProject() {
+      setLoading(true);
+      setError('');
+
+      try {
+        const data = await getProject(projectId);
+
+        if (active) {
+          setProject(data);
+        }
+      } catch (err) {
+        if (active) {
+          setError(parseApiError(err).message);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchProject();
+
+    return () => {
+      active = false;
+    };
+  }, [projectId]);
+
+  useEffect(() => {
+  let active = true;
+
+  async function fetchTasks() {
+    setTasksLoading(true);
+    setTasksError('');
+
+    try {
+      const data = await getTasks(projectId);
+
+      if (active) {
+        setTasks(data);
+      }
+    } catch (err) {
+      if (active) {
+        setTasksError(parseApiError(err).message);
+      }
+    } finally {
+      if (active) {
+        setTasksLoading(false);
+      }
+    }
+  }
+
+  fetchTasks();
+
+  return () => {
+    active = false;
+  };
+}, [projectId]);
+
+  async function handleStatusChange(taskId, status) {
+  setTasksError('');
+
+  try {
+    const updatedTask = await updateTask(taskId, { status });
+
+    setTasks((current) =>
+      current.map((task) =>
+        task._id === taskId ? updatedTask : task
+      )
+    );
+  } catch (err) {
+    setTasksError(parseApiError(err).message);
+  }
+}
+
+async function handleDeleteTask(taskId) {
+  const confirmed = window.confirm(
+    'Are you sure you want to delete this task?'
+  );
+
+  if (!confirmed) return;
+
+  setTasksError('');
+
+  try {
+    await deleteTask(taskId);
+
+    setTasks((current) =>
+      current.filter((task) => task._id !== taskId)
+    );
+  } catch (err) {
+    setTasksError(parseApiError(err).message);
+  }
+}
+
+  async function handleDelete() {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${project.name}"? This will also delete its tasks.`
+    );
+
+    if (!confirmed) return;
+
+    setDeleting(true);
+    setDeleteError('');
+
+    try {
+      await deleteProject(projectId);
+      navigate('/projects');
+    } catch (err) {
+      setDeleteError(parseApiError(err).message);
+      setDeleting(false);
+    }
+  }
+
+  if (loading) {
+    return <p className="projects__empty">Loading project...</p>;
+  }
+
+  if (error || !project) {
     return (
       <div>
         <h1 className="page-title">Project not found</h1>
         <p className="page-subtitle">
-          <Link to="/projects">← Back to projects</Link>
+          {error || 'This project could not be found.'}
         </p>
+        <Link to="/projects">← Back to projects</Link>
       </div>
     );
   }
-
-  const handleStatusChange = (taskId, status) => {
-    setTasks((current) =>
-      current.map((task) =>
-        task._id === taskId ? { ...task, status } : task
-      )
-    );
-  };
 
   const status = PROJECT_STATUS[project.status];
   const priority = PRIORITY[project.priority];
@@ -80,8 +201,20 @@ export default function ProjectDetails() {
           <Button onClick={() => setIsTaskModalOpen(true)}>
             Add task
           </Button>
+
+          <Button
+            variant="secondary"
+            onClick={handleDelete}
+            disabled={deleting}
+          >
+            {deleting ? 'Deleting...' : 'Delete project'}
+          </Button>
         </div>
       </div>
+
+      {deleteError && (
+        <p className="form__error">{deleteError}</p>
+      )}
 
       <Card className="project-details__summary">
         <div className="project-details__meta">
@@ -110,21 +243,42 @@ export default function ProjectDetails() {
 
       <h2 className="project-details__section-title">Tasks</h2>
 
-      <TaskBoard
-        tasks={tasks}
-        onStatusChange={handleStatusChange}
-      />
+      {tasksLoading ? (
+        <p>Loading tasks...</p>
+      ) : tasksError ? (
+        <p className="form__error">{tasksError}</p>
+      ) : (
+        <TaskBoard
+            tasks={tasks}
+            onStatusChange={handleStatusChange}
+            onEdit={(task) => setSelectedTask(task)}
+            onDelete={handleDeleteTask}
+/>
+      )}
 
       <ProjectFormModal
         isOpen={isProjectModalOpen}
         onClose={() => setIsProjectModalOpen(false)}
         project={project}
+        onSuccess={async () => {
+          const updatedProject = await getProject(projectId);
+          setProject(updatedProject);
+        }}
       />
 
-      <TaskFormModal
-        isOpen={isTaskModalOpen}
-        onClose={() => setIsTaskModalOpen(false)}
-      />
+          <TaskFormModal
+          isOpen={isTaskModalOpen || Boolean(selectedTask)}
+          onClose={() => {
+          setIsTaskModalOpen(false);
+          setSelectedTask(null);
+    }}
+          projectId={projectId}
+          task={selectedTask}
+          onSuccess={async () => {
+          const updatedTasks = await getTasks(projectId);
+          setTasks(updatedTasks);
+    }}
+  />
     </div>
   );
 }

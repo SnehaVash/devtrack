@@ -2,13 +2,19 @@
 import Card from '../ui/Card';
 import Badge from '../ui/Badge';
 import Input from '../ui/Input';
+import Button from '../ui/Button';
 import { PRIORITY, TASK_STATUS, toOptions } from '../../utils/constants';
 import { formatDate, isOverdue } from '../../utils/helpers';
 import './TaskCard.css';
 
 const statusOptions = toOptions(TASK_STATUS);
 
-export default function TaskCard({ task, onStatusChange }) {
+export default function TaskCard({
+  task,
+  onStatusChange,
+  onEdit,
+  onDelete,
+}) {
   const priority = PRIORITY[task.priority];
   const overdue = isOverdue(task.dueDate, task.status);
 
@@ -42,6 +48,22 @@ export default function TaskCard({ task, onStatusChange }) {
           onStatusChange(task._id, event.target.value)
         }
       />
+
+      <div className="task-card__actions">
+        <Button
+          variant="secondary"
+          onClick={() => onEdit(task)}
+        >
+          Edit
+        </Button>
+
+        <Button
+          variant="secondary"
+          onClick={() => onDelete(task._id)}
+        >
+          Delete
+        </Button>
+      </div>
     </Card>
   );
 }
