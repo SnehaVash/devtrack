@@ -76,3 +76,11 @@ button { font: inherit; cursor: pointer; }
   color: var(--color-danger-text);
   font-size: var(--text-sm);
 }
+
+.form__success {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+  font-size: var(--text-sm);
+}

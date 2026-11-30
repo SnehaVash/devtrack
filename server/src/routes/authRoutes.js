@@ -1,13 +1,18 @@
+
 import { Router } from 'express';
 import { body } from 'express-validator';
 import validate from '../middleware/validate.js';
 import protect from '../middleware/protect.js';
-import { register, login, getMe } from '../controllers/authController.js';
+import {
+  register,
+  login,
+  getMe,
+  forgotPassword,
+  resetPassword,
+} from '../controllers/authController.js';
 
 const router = Router();
 
-// isString() rejects objects and arrays, so a request like {"email": {"$ne": null}}
-// can never reach the database query in the login controller.
 const registerRules = [
   body('name')
     .isString().withMessage('Name is required')
@@ -34,8 +39,25 @@ const loginRules = [
     .notEmpty().withMessage('Password is required'),
 ];
 
+const forgotPasswordRules = [
+  body('email')
+    .isString().withMessage('Email is required')
+    .trim()
+    .toLowerCase()
+    .isEmail().withMessage('Enter a valid email'),
+];
+
+const resetPasswordRules = [
+  body('password')
+    .isString().withMessage('Password is required')
+    .isLength({ min: 8, max: 72 })
+    .withMessage('Password must be 8 to 72 characters'),
+];
+
 router.post('/register', validate(registerRules), register);
 router.post('/login', validate(loginRules), login);
+router.post('/forgot-password', validate(forgotPasswordRules), forgotPassword);
+router.post('/reset-password/:token', validate(resetPasswordRules), resetPassword);
 router.get('/me', protect, getMe);
 
 export default router;

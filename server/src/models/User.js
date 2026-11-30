@@ -25,6 +25,14 @@ const userSchema = new mongoose.Schema(
       maxlength: [72, 'Password must be at most 72 characters'], // bcrypt ignores anything past 72 bytes
       select: false, // queries leave it out unless you use .select('+password')
     },
+    resetPasswordToken: {
+      type: String,
+      select: false,
+    },
+    resetPasswordExpires: {
+      type: Date,
+      select: false,
+    },
   },
   {
     timestamps: true,
@@ -33,6 +41,8 @@ const userSchema = new mongoose.Schema(
       transform(doc, ret) {
         delete ret.password;
         delete ret.__v;
+        delete ret.resetPasswordToken;
+        delete ret.resetPasswordExpires;
         return ret;
       },
     },

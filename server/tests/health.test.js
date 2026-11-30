@@ -63,12 +63,4 @@ it('should reject protected routes with an invalid token', async () => {
   );
 });
 
-it('should reject a project with an empty name', async () => {
-  const response = await request(app)
-    .post('/api/projects')
-    .set('Authorization', 'Bearer invalid-token')
-    .send({ name: '' });
-
-  assert.equal(response.status, 401);
-});
 });

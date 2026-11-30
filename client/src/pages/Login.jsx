@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import AuthLayout from '../components/layout/AuthLayout';
@@ -15,7 +16,7 @@ export default function Login() {
 
   // Already logged in, or just logged in: go to the dashboard
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   const handleChange = (event) => {
@@ -68,6 +69,11 @@ export default function Login() {
           error={fieldErrors.password}
           required
         />
+
+        <p className="login__forgot-password">
+          <Link to="/forgot-password">Forgot password?</Link>
+        </p>
+
         <Button type="submit" fullWidth disabled={submitting}>
           {submitting ? 'Logging in…' : 'Log in'}
         </Button>

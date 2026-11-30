@@ -18,6 +18,16 @@ if (nodeEnv === 'production' && process.env.JWT_SECRET.length < 32) {
   process.exit(1);
 }
 
+// Email configuration is optional during development.
+// Production requires a Resend API key and a verified sender address.
+if (
+  nodeEnv === 'production' &&
+  (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM)
+) {
+  console.error('RESEND_API_KEY and EMAIL_FROM are required in production.');
+  process.exit(1);
+}
+
 const env = {
   nodeEnv,
   port: Number(process.env.PORT) || 5000,
@@ -25,6 +35,8 @@ const env = {
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   clientUrl: process.env.CLIENT_URL,
+  resendApiKey: process.env.RESEND_API_KEY || '',
+  emailFrom: process.env.EMAIL_FROM || 'DevTrack <onboarding@resend.dev>',
 };
 
 export default env;
