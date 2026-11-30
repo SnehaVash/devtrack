@@ -1,11 +1,11 @@
 
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Card from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
 import ProgressBar from '../components/ui/ProgressBar';
-import { sampleProjects, sampleTasks } from '../data/sampleData';
+import { getDashboardStats } from '../api/dashboard';
 import { PROJECT_STATUS } from '../utils/constants';
-import { calculateProgress } from '../utils/helpers';
 import './Dashboard.css';
 
 function StatCard({ label, value }) {
@@ -18,56 +18,119 @@ function StatCard({ label, value }) {
 }
 
 export default function Dashboard() {
-  // Temporary: computed from sample data. Phase 8 replaces this with API statistics.
-  const stats = [
-    { label: 'Total projects', value: sampleProjects.length },
-    { label: 'Active projects', value: sampleProjects.filter((p) => p.status === 'active').length },
-    { label: 'Completed projects', value: sampleProjects.filter((p) => p.status === 'completed').length },
-    { label: 'Total tasks', value: sampleTasks.length },
-    { label: 'Pending tasks', value: sampleTasks.filter((t) => t.status !== 'completed').length },
-    { label: 'Completed tasks', value: sampleTasks.filter((t) => t.status === 'completed').length },
-  ];
+  const [dashboardData, setDashboardData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadDashboard() {
+      try {
+        const data = await getDashboardStats();
+
+        if (isMounted) {
+          setDashboardData(data);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            err.response?.data?.message || 'Unable to load dashboard data.'
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadDashboard();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const stats = dashboardData
+    ? [
+        { label: 'Total projects', value: dashboardData.stats.totalProjects },
+        { label: 'Active projects', value: dashboardData.stats.activeProjects },
+        { label: 'Completed projects', value: dashboardData.stats.completedProjects },
+        { label: 'Total tasks', value: dashboardData.stats.totalTasks },
+        { label: 'Pending tasks', value: dashboardData.stats.pendingTasks },
+        { label: 'Completed tasks', value: dashboardData.stats.completedTasks },
+      ]
+    : [];
 
   return (
     <div>
       <div className="page-header">
         <div>
           <h1 className="page-title">Dashboard</h1>
-          <p className="page-subtitle">A snapshot of your projects and tasks.</p>
+          <p className="page-subtitle">
+            A snapshot of your projects and tasks.
+          </p>
         </div>
       </div>
 
-      <div className="dashboard__stats">
-        {stats.map((stat) => (
-          <StatCard key={stat.label} label={stat.label} value={stat.value} />
-        ))}
-      </div>
+      {loading && <p>Loading dashboard...</p>}
 
-      <Card
-        title="Project progress"
-        action={<Link to="/projects" className="dashboard__link">View all</Link>}
-      >
-        <ul className="dashboard__progress-list">
-          {sampleProjects.map((project) => {
-            const status = PROJECT_STATUS[project.status];
-            const progress = calculateProgress(
-              sampleTasks.filter((task) => task.project === project._id)
-            );
+      {error && <p className="form-error">{error}</p>}
 
-            return (
-              <li key={project._id}>
-                <div className="dashboard__progress-head">
-                  <Link to={`/projects/${project._id}`} className="dashboard__project-name">
-                    {project.name}
-                  </Link>
-                  <Badge tone={status.tone}>{status.label}</Badge>
-                </div>
-                <ProgressBar value={progress} />
-              </li>
-            );
-          })}
-        </ul>
-      </Card>
+      {!loading && !error && dashboardData && (
+        <>
+          <div className="dashboard__stats">
+            {stats.map((stat) => (
+              <StatCard
+                key={stat.label}
+                label={stat.label}
+                value={stat.value}
+              />
+            ))}
+          </div>
+
+          <Card
+            title="Project progress"
+            action={
+              <Link to="/projects" className="dashboard__link">
+                View all
+              </Link>
+            }
+          >
+            {dashboardData.projectProgress.length === 0 ? (
+              <p>No projects yet. Create a project to see its progress here.</p>
+            ) : (
+              <ul className="dashboard__progress-list">
+                {dashboardData.projectProgress.map((project) => {
+                  const status = PROJECT_STATUS[project.status];
+
+                  return (
+                    <li key={project._id}>
+                      <div className="dashboard__progress-head">
+                        <Link
+                          to={`/projects/${project._id}`}
+                          className="dashboard__project-name"
+                        >
+                          {project.name}
+                        </Link>
+
+                        {status && (
+                          <Badge tone={status.tone}>
+                            {status.label}
+                          </Badge>
+                        )}
+                      </div>
+
+                      <ProgressBar value={project.progress} />
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </Card>
+        </>
+      )}
     </div>
   );
 }
