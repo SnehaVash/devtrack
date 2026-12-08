@@ -1,53 +1,161 @@
 # DevTrack
 
-A full-stack project management dashboard built with the MERN stack. Users can register, create projects, manage tasks on a status board, and monitor progress from a dashboard driven by real database data.
+A full-stack project management application built with the MERN stack. DevTrack helps teams organize projects, manage tasks, collaborate through a shared workspace, and track progress through a real-time dashboard powered by database data.
 
-> **Status:** Planning complete. Implementation in progress. See [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md).
+## Features
 
-## Planned Features
+### Authentication
+- User registration and login
+- JWT-based authentication and protected routes
+- Persistent login sessions
+- Forgot password and password reset
+- Secure password hashing with bcryptjs
 
-- User registration, login and logout with JWT authentication
-- Project CRUD (name, description, dates, status, priority)
-- Task CRUD per project with a To Do / In Progress / Completed board
-- Dashboard with project and task statistics and progress indicators
-- Search and filtering on projects
-- Responsive, consistent UI
+### Project Management
+- Create, view, edit, and delete projects
+- Set project descriptions, start dates, due dates, status, and priority
+- Search and filter projects
+- View individual project details
+
+### Task Management
+- Create, edit, and delete tasks within projects
+- Organize tasks into To Do, In Progress, and Completed columns
+- Update task status and priority
+- Set task due dates
+- View task progress within projects
+
+### Workspace Collaboration
+- Shared **DevTrack Workspace**
+- Admin and member roles
+- Workspace members can access shared projects and tasks
+- Workspace membership is checked through protected backend routes
+
+### Dashboard
+- Project and task statistics
+- Active and completed project counts
+- Pending and completed task counts
+- Project progress indicators based on completed tasks
+
+### User Interface
+- Responsive layout
+- Reusable React components
+- Loading, error, and empty states
+- Search, filters, and confirmation prompts
 
 ## Technology Stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React, Vite, React Router, Axios, plain CSS |
-| Backend | Node.js, Express.js (REST API) |
+| Frontend | React, Vite, React Router, Axios |
+| Styling | CSS |
+| Backend | Node.js, Express.js |
 | Database | MongoDB, Mongoose |
-| Auth | JWT, bcryptjs |
-| Testing | Jest, Supertest |
-| Deployment | Vercel (frontend), Render (backend), MongoDB Atlas |
+| Authentication | JSON Web Tokens (JWT), bcryptjs |
+| Validation | express-validator |
+| Testing | Node.js built-in test runner |
+| Deployment target | Vercel, Render, MongoDB Atlas |
 
-## Documentation
+## Project Structure
 
-- [Requirements](PROJECT_REQUIREMENTS.md)
-- [Project structure](PROJECT_STRUCTURE.md)
-- [Progress tracker](PROJECT_PROGRESS.md)
-- [API documentation](API_DOCUMENTATION.md)
+The application is organized into two main folders:
 
-## Installation
+- `client/` — React frontend
+- `server/` — Express backend and MongoDB integration
 
-_To be completed once the application is scaffolded._
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account or a local MongoDB instance
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/SnehaVash/devtrack.git
+cd devtrack
+```
+
+### 2. Install backend dependencies
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file in the `server/` directory using the provided `.env.example` as a reference. Add your MongoDB connection string, JWT secret, and other required configuration values.
+
+### 3. Install frontend dependencies
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+```
+
+Create a `.env` file in the `client/` directory using its `.env.example` file as a reference. Configure the backend API URL.
+
+### 4. Start the backend
+
+From the `server/` directory:
+
+```bash
+npm run dev
+```
+
+### 5. Start the frontend
+
+From the `client/` directory:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
 
 ## Environment Variables
 
-_To be completed. Real values are never committed; a `.env.example` will be provided._
+The application uses environment variables for configuration.
+
+- **Backend:** MongoDB connection, JWT authentication, client URL, and server configuration.
+- **Frontend:** Backend API URL through `VITE_API_URL`.
+
+Refer to the `.env.example` files in the respective folders for the required variable names and formats.
+
+**Important:** Never commit `.env` files, database credentials, API keys, or JWT secrets.
 
 ## API Overview
 
-See [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
+The backend provides REST API endpoints for:
 
-## Screenshots
+| Resource | Purpose |
+|---|---|
+| `/api/health` | API and database health |
+| `/api/auth` | Registration, login, current user, password reset |
+| `/api/projects` | Project management |
+| `/api/projects/:projectId/tasks` | Task management |
+| `/api/dashboard` | Dashboard statistics |
+| `/api/workspace` | Workspace and member information |
 
-_Coming soon._
+## Testing
 
-## Live Demo and Repository
+Run the backend tests from the `server/` directory:
 
-- Live demo: _pending deployment_
-- GitHub: _add repository URL_
+```bash
+npm test
+```
+
+The backend currently uses Node.js's built-in test runner.
+
+Run frontend linting and production build from the `client/` directory:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Repository
+
+- **GitHub Repository:** https://github.com/SnehaVash/devtrack
