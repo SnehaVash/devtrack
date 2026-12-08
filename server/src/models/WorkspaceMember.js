@@ -1,0 +1,31 @@
+
+import mongoose from 'mongoose';
+
+const workspaceMemberSchema = new mongoose.Schema(
+  {
+    workspace: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Workspace',
+      required: true,
+    },
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    role: {
+      type: String,
+      enum: ['admin', 'member'],
+      default: 'member',
+    },
+  },
+  { timestamps: true }
+);
+
+// A user can join a workspace only once.
+workspaceMemberSchema.index(
+  { workspace: 1, user: 1 },
+  { unique: true }
+);
+
+export default mongoose.model('WorkspaceMember', workspaceMemberSchema);

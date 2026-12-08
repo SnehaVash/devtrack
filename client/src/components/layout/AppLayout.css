@@ -1,0 +1,39 @@
+.app-layout {
+  min-height: 100vh;
+}
+
+.app-layout__main {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-layout__content {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  padding: var(--space-6);
+}
+
+.app-layout__overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .app-layout__main {
+    margin-left: 0;
+  }
+
+  .app-layout__content {
+    padding: var(--space-4);
+  }
+
+  .app-layout__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 20, 28, 0.5);
+    z-index: 30;
+  }
+}
