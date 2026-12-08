@@ -275,10 +275,17 @@ async function handleDeleteTask(taskId) {
           projectId={projectId}
           task={selectedTask}
           onSuccess={async () => {
-          const updatedTasks = await getTasks(projectId);
-          setTasks(updatedTasks);
-    }}
-  />
+            try {
+              const updatedTasks = await getTasks(projectId);
+              setTasks(updatedTasks);
+              setTasksError('');
+            }
+            catch (err) {
+              setTasksError(parseApiError(err).message);
+              throw err;;
+            }
+          }}
+        />
     </div>
   );
 }

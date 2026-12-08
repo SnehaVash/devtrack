@@ -1,31 +1,43 @@
-
 import Project from '../models/Project.js';
 import Task from '../models/Task.js';
+import WorkspaceMember from '../models/WorkspaceMember.js';
+import AppError from '../utils/AppError.js';
 
 export async function getDashboardStats(req, res) {
-  const ownerId = req.user._id;
+  const membership = await WorkspaceMember.findOne({
+    user: req.user._id,
+  });
 
-  const [
-    totalProjects,
-    activeProjects,
-    completedProjects,
-    totalTasks,
-    completedTasks,
-    projects,
-    taskProgress,
-  ] = await Promise.all([
-    Project.countDocuments({ owner: ownerId }),
-    Project.countDocuments({ owner: ownerId, status: 'active' }),
-    Project.countDocuments({ owner: ownerId, status: 'completed' }),
-    Task.countDocuments({ owner: ownerId }),
-    Task.countDocuments({ owner: ownerId, status: 'completed' }),
+  if (!membership) {
+    throw new AppError('Workspace membership not found', 403);
+  }
 
-    Project.find({ owner: ownerId })
-      .select('name status')
-      .sort({ createdAt: -1 }),
+  // Get every project in the user's workspace.
+  const projects = await Project.find({
+    workspace: membership.workspace,
+  })
+    .select('name status')
+    .sort({ createdAt: -1 });
+
+  const projectIds = projects.map((project) => project._id);
+
+  // Count tasks belonging to those workspace projects.
+  const [totalTasks, completedTasks, taskProgress] = await Promise.all([
+    Task.countDocuments({
+      project: { $in: projectIds },
+    }),
+
+    Task.countDocuments({
+      project: { $in: projectIds },
+      status: 'completed',
+    }),
 
     Task.aggregate([
-      { $match: { owner: ownerId } },
+      {
+        $match: {
+          project: { $in: projectIds },
+        },
+      },
       {
         $group: {
           _id: '$project',
@@ -43,9 +55,7 @@ export async function getDashboardStats(req, res) {
   const progressMap = new Map(
     taskProgress.map((item) => [
       String(item._id),
-      item.totalTasks === 0
-        ? 0
-        : Math.round((item.completedTasks / item.totalTasks) * 100),
+      Math.round((item.completedTasks / item.totalTasks) * 100),
     ])
   );
 
@@ -59,9 +69,13 @@ export async function getDashboardStats(req, res) {
   res.json({
     success: true,
     stats: {
-      totalProjects,
-      activeProjects,
-      completedProjects,
+      totalProjects: projects.length,
+      activeProjects: projects.filter(
+        (project) => project.status === 'active'
+      ).length,
+      completedProjects: projects.filter(
+        (project) => project.status === 'completed'
+      ).length,
       totalTasks,
       pendingTasks: totalTasks - completedTasks,
       completedTasks,

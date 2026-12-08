@@ -124,10 +124,12 @@ export default function Projects() {
       )}
 
           <ProjectFormModal
-  isOpen={isModalOpen}
-  onClose={() => setIsModalOpen(false)}
-  onSuccess={() => setRefreshKey((current) => current + 1)}
-/>
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            onSuccess={() => {
+            setRefreshKey((current) => current + 1)}
+          }
+      />
     </div>
   );
 }

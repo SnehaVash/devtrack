@@ -1,3 +1,4 @@
+
 import mongoose from 'mongoose';
 import { PROJECT_STATUSES, PRIORITIES } from '../utils/constants.js';
 
@@ -7,6 +8,11 @@ const projectSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: [true, 'Owner is required'],
+    },
+    workspace: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Workspace',
+      required: [true, 'Workspace is required'],
     },
     name: {
       type: String,
